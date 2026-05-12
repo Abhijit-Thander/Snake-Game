@@ -12,6 +12,42 @@ document.addEventListener("DOMContentLoaded", () => {
     { x: 120, y: 200 }, // [head,body,body,tail]
   ];
 
+  let dx = cellSize; //20
+  let dy = 0;
+
+  function updateSnake() {
+    const newHead = { x: snake[0].x + dx, y: snake[0].y + dy };
+    snake.unshift(newHead); // add new head to the snake
+
+    //check collision with food
+    if (newHead.x === food.x && newHead.y === food.y) {
+      score += 10;
+      //  TODO: MOve Food
+    } else {
+      snake.pop();
+    }
+  }
+
+  function changeDirection(e) {
+    const isGoingDown = dy === cellSize;
+    const isGoingUp = dy === -cellSize;
+    const isGoingRight = dx === cellSize;
+    const isGoingLeft = dx === -cellSize;
+    if (e.key === "ArrowUp" && !isGoingDown) {
+      dx = 0;
+      dy = -cellSize;
+    } else if (e.key == "ArrowDown" && !isGoingUp) {
+      dx = 0;
+      dy = cellSize;
+    } else if (e.key == "ArrowLeft" && !isGoingRight) {
+      dx = -cellSize;
+      dy = 0;
+    } else if (e.key == "ArrowRight" && !isGoingLeft) {
+      dx = cellSize;
+      dy = 0;
+    }
+  }
+
   function drawDiv(x, y, classname) {
     const divElement = document.createElement("div");
     divElement.classList.add(classname);
@@ -32,10 +68,17 @@ document.addEventListener("DOMContentLoaded", () => {
     gameArena.appendChild(foodElement);
   }
 
+  function gameLoop() {
+    setInterval(() => {
+      updateSnake();
+      drawFoodAndSnake();
+    }, 200);
+  }
+
   function runGame() {
     if (!gameStarted) {
       gameStarted = true;
-      drawFoodAndSnake();
+      document.addEventListener("keydown", changeDirection);
       gameLoop(); //TODO
     }
   }
