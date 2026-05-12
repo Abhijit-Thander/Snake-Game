@@ -47,7 +47,7 @@ body {
 .food {
   width: 20px;
   height: 20px;
-  background-color: red;
+  background: radial-gradient(circle, #ff4d4d, #cc0000);
   position: absolute;
   border-radius: 50%;
   animation: blink 1s infinite;
